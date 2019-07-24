@@ -4,9 +4,8 @@ PROT API call list (as of version 1.1.1)
 
 === Listing my PROT addresses ===
 
-Listing the PROT [[address|addresses]] in your wallet is easily done via ''listreceivedbyaddress''. It normally lists only addresses which already have received transactions, however you can list all the addresses by setting the first argument to 0, and the second one to true.
-
-[[accounts explained|Accounts]] are used to organize addresses.
+Listing the PROT addresses in your wallet is easily done via ''listreceivedbyaddress''. It normally lists only addresses which already have received transactions, however you can list all the addresses by setting the first argument to 0, and the second one to true.
+Accounts are used to organize addresses.
 
 == Full list ==
 
@@ -56,33 +55,17 @@ This can be used to undo the effects of invalidateblock. || N
 |-
 | <code>stop</code> || &nbsp; || Stop PROT server. || N
 |-
-!colspan="4" | Generating
-|-
-| <code>getgenerate</code> || &nbsp; || '''PoW Only''' Return if the server is set to generate coins or not. The default is false. It is set with the command line argument -gen (or PROT.conf setting gen) It can also be set with the setgenerate call. || N
-|-
-| <code>setgenerate</code> || &lt;generate&gt; [genproclimit] || '''PoW Only''' Set 'generate' true or false to turn generation on or off. Generation is limited to 'genproclimit' processors, -1 is unlimited. See the getgenerate call for the current setting. || N
-|-
 !colspan="4" | Mining
-|-
-| <code>getblocktemplate</code> || [jsonrequestobject] || '''PoW Only''' Returns data needed to construct a block to work on. || N
-|-
-| <code>getmininginfo</code> || &nbsp; || '''PoW Only''' Returns a json object containing mining-related information. || N
-|-
-| <code>getnetworkhashps</code> || [blocks] [height] || '''PoW Only''' Returns the estimated network hashes per second based on the last n blocks. || N
 |-
 | <code>prioritisetransaction</code> || &lt;txid&gt; &lt;priority delta&gt; &lt;fee delta&gt; || Accepts the transaction into mined blocks at a higher (or lower) priority || N
 |-
 | <code>reservebalance</code> || [reserve] [amount] || Show or set the reserve amount not participating in network protection. If no parameters provided current setting is printed. || Y
 |-
-| <code>submitblock</code> || &lt;hexdata&gt; [jsonparamatersobject] || '''PoW Only''' Attempts to submit new block to network. || N
-|-
 !colspan="4" | Network
 |-
 | <code>addnode</code> || &lt;node&gt; &lt;add&#124;remove&#124;onetry&gt; || Attempts add or remove a node from the addnode list. Or try a connection to a node once. || N
 |-
-| <code>clearbanned</code> || &nbsp; || '''version 3.1.0''' Clear all banned IPs. || N
-|-
-| <code>disconnectnode</code> || &lt;node&gt; || '''version 3.1.0''' Immediately disconnects from the specified node. || N
+| <code>clearbanned</code> || &nbsp; || '''version 1.1.1''' Clear all banned IPs. || N
 |-
 | <code>getaddednodeinfo</code> || &lt;dns&gt; [node] || Returns information about the given added node, or all added nodes.
 (note that onetry addnodes are not listed here)
@@ -97,11 +80,9 @@ otherwise connected information will also be available. || N
 |-
 | <code>getpeerinfo</code> || &nbsp; || Returns data about each connected network node as a json array of objects. || N
 |-
-| <code>listbanned</code> || &nbsp; || '''version 3.1.0''' List all banned IPs/Subnets. || N
+| <code>listbanned</code> || &nbsp; || '''version 1.1.1''' List all banned IPs/Subnets. || N
 |-
 | <code>ping</code> || &nbsp; || Requests that a ping be sent to all other nodes, to measure ping time. || N
-|-
-| <code>setban</code> || &lt;ip(/netmask)&gt; &lt;add&#124;remove&gt; [bantime] [absolute] || '''version 3.1.0''' Attempts add or remove a IP/Subnet from the banned list. || N
 |-
 !colspan="4" | PROT
 |-
@@ -127,21 +108,15 @@ otherwise connected information will also be available. || N
 |-
 | <code>getnextsuperblock</code> || &nbsp; || Print the next super block height || N
 |-
-| <code>getpoolinfo</code> || &nbsp; || '''Depreciated in version 3.0.0''' Returns anonymous pool-related information || N
-|-
 | <code>listmasternodeconf</code> || [filter] || Print masternode.conf in JSON format. || N
 |-
 | <code>listmasternodes</code> || [filter] || Get a ranked list of masternodes. Optional filter by txhash, status, or payment address. || N
-|-
-| <code>masternode</code> || &lt;command&gt; || '''Depreciated in version 2.3.1''' Set of commands to execute masternode related actions. || Y/N
 |-
 | <code>masternodeconnect</code> || &lt;address&gt; || Attempts to connect to specified masternode address. || N
 |-
 | <code>masternodecurrent</code> || &nbsp || Get current masternode winner. || N
 |-
 | <code>masternodedebug</code> || &nbsp || Print masternode status. || N
-|-
-| <code>mnbudget</code> || &lt;command&gt; [passphrase] || '''Depreciated in version 2.3.1''' Vote or show current budgets. || N
 |-
 | <code>mnbudgetrawvote</code> || &lt;masternode-tx-hash&gt; &lt;masternode-tx-index&gt; &lt;proposal-hash&gt; &lt;yes&#124;no&gt; &lt;time&gt; &lt;vote-sig&gt; || Compile and relay a proposal vote with provided external signature instead of signing vote internally. || N
 |-
@@ -161,17 +136,17 @@ otherwise connected information will also be available. || N
 |-
 !colspan="4" | Raw Transactions
 |-
-| <code>createrawtransaction</code> || [{"txid":txid,"vout":n},...] {address:amount,...} || Creates a [[Raw Transactions|raw transaction]] spending given inputs. || N
+| <code>createrawtransaction</code> || [{"txid":txid,"vout":n},...] {address:amount,...} || Creates a Raw Transactions spending given inputs. || N
 |-
-| <code>decoderawtransaction</code> || &lt;hex string&gt; || Produces a human-readable JSON object for a [[Raw Transactions|raw transaction]]. || N
+| <code>decoderawtransaction</code> || &lt;hex string&gt; || Produces a human-readable JSON object for a Raw Transactions. || N
 |-
 | <code>decodescript</code> || &lt;hex&gt; || Decode a hex-encoded script. || N
 |-
-| <code>getrawtransaction</code> || &lt;txid&gt; [verbose=0] || Returns [[Raw Transactions|raw transaction]] representation for given transaction id. || N
+| <code>getrawtransaction</code> || &lt;txid&gt; [verbose=0] || Returns Raw Transactions representation for given transaction id. || N
 |-
 | <code>sendrawtransaction</code> || &lt;hexstring&gt; [allowhighfees=false] [swiftx=false] || Submits raw transaction (serialized, hex-encoded) to local node and network. || N
 |-
-| <code>signrawtransaction</code> || &lt;hexstring&rt; [{"txid":txid,"vout":n,"scriptPubKey":hex},...] [&lt;privatekey1&gt;,...] [sighashtype=ALL] || Adds signatures to a [[Raw Transactions|raw transaction]] and returns the resulting raw transaction. || Y/N
+| <code>signrawtransaction</code> || &lt;hexstring&rt; [{"txid":txid,"vout":n,"scriptPubKey":hex},...] [&lt;privatekey1&gt;,...] [sighashtype=ALL] || Adds signatures to a Raw Transactions and returns the resulting raw transaction. || Y/N
 |-
 !colspan="4" | Utility
 |-
